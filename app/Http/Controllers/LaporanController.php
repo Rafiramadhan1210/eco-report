@@ -35,10 +35,15 @@ class LaporanController extends Controller
         $data['user_id'] = $request->user()->id;
         $data['status'] = 'Baru';
 
-        Laporan::create($data);
+        $laporan = Laporan::create($data);
 
         return redirect()->route('laporan.index')
-            ->with('success', 'Laporan berhasil dikirim dan menunggu verifikasi pengurus.');
+            ->with('success', 'Laporan berhasil dikirim dan menunggu verifikasi pengurus.')
+            ->with('laporan_terkirim', [
+                'id' => $laporan->id,
+                'judul' => $laporan->judul,
+                'pesan' => 'Anda sudah berhasil melapor. Laporan Anda telah diterima dan menunggu verifikasi pengurus.',
+            ]);
     }
 
     public function show(Laporan $laporan)
