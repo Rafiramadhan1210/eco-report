@@ -39,6 +39,8 @@
             </div>
         </div>
 
+        <div class="flex items-center gap-1">
+            @include('layouts._lonceng')
         <div class="hidden items-center gap-3 lg:flex">
             <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold capitalize text-emerald-800">{{ $role }}</span>
             <x-dropdown align="right" width="48">
@@ -64,6 +66,7 @@
                 <path x-show="buka" x-cloak stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
             </svg>
         </button>
+        </div>
     </div>
 
     <div x-show="buka" x-cloak class="border-t border-slate-200 px-4 py-3 lg:hidden">

@@ -5,6 +5,7 @@ use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\KomentarController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LaporanMasukController;
+use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WilayahController;
@@ -18,6 +19,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Notifikasi (urutan penting: rute tetap sebelum rute {notifikasi})
+    Route::get('/notifikasi', [NotifikasiController::class, 'index'])->name('notifikasi.index');
+    Route::get('/notifikasi/cek', [NotifikasiController::class, 'cek'])->name('notifikasi.cek');
+    Route::post('/notifikasi/baca-semua', [NotifikasiController::class, 'bacaSemua'])->name('notifikasi.bacasemua');
+    Route::get('/notifikasi/{notifikasi}', [NotifikasiController::class, 'baca'])->name('notifikasi.baca');
 
     // Warga: CRUD laporan milik sendiri
     Route::middleware('role:warga')->group(function () {

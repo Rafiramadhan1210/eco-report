@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Kategori;
 use App\Models\Laporan;
+use App\Models\Notifikasi;
 use App\Models\Wilayah;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -36,6 +37,8 @@ class LaporanController extends Controller
         $data['status'] = 'Baru';
 
         $laporan = Laporan::create($data);
+
+        Notifikasi::laporanBaru($laporan);
 
         return redirect()->route('laporan.index')
             ->with('success', 'Laporan berhasil dikirim dan menunggu verifikasi pengurus.')

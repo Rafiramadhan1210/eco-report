@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Kategori;
 use App\Models\Laporan;
+use App\Models\Notifikasi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -72,6 +73,8 @@ class LaporanMasukController extends Controller
         ]);
 
         $laporan->update(['status' => $data['status']]);
+
+        Notifikasi::kirim($laporan->user_id, $laporan->id, "Laporan \"{$laporan->judul}\" kini berstatus {$data['status']}.");
 
         return back()->with('success', 'Status laporan diperbarui menjadi ' . $data['status'] . '.');
     }
