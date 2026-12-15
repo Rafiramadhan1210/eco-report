@@ -7,6 +7,8 @@ use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LaporanMasukController;
 use App\Http\Controllers\NotifikasiController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TiketController;
+use App\Http\Controllers\TiketMasukController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WilayahController;
 use Illuminate\Support\Facades\Route;
@@ -37,6 +39,15 @@ Route::middleware('auth')->group(function () {
     Route::put('/komentar/{komentar}', [KomentarController::class, 'update'])->name('komentar.update');
     Route::delete('/komentar/{komentar}', [KomentarController::class, 'destroy'])->name('komentar.destroy');
 
+    // Warga dan pengurus: kirim dan pantau tiket keluhan milik sendiri
+    Route::middleware('role:warga,pengurus')->group(function () {
+        Route::resource('tiket', TiketController::class)->only(['index', 'create', 'store']);
+    });
+
+    // Semua peran: detail tiket (dicek per peran di controller) dan balasan
+    Route::get('/tiket/{tiket}', [TiketController::class, 'show'])->name('tiket.show');
+    Route::post('/tiket/{tiket}/balasan', [TiketController::class, 'balas'])->name('tiket.balas');
+
     // Pengurus dan admin: kelola laporan masuk
     Route::middleware('role:pengurus,admin')->prefix('kelola')->name('kelola.')->group(function () {
         Route::get('laporan', [LaporanMasukController::class, 'index'])->name('laporan');
@@ -48,6 +59,7 @@ Route::middleware('auth')->group(function () {
 
     // Admin: data master dan pengguna
     Route::middleware('role:admin')->group(function () {
+        Route::get('kelola/tiket', [TiketMasukController::class, 'index'])->name('kelola.tiket');
         Route::resource('kategori', KategoriController::class)->except('show');
         Route::resource('wilayah', WilayahController::class)->except('show');
         Route::resource('pengguna', UserController::class)->except('show')->parameters(['pengguna' => 'user']);

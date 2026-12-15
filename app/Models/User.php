@@ -32,6 +32,11 @@ class User extends Authenticatable
         return $this->hasMany(Laporan::class);
     }
 
+    public function tiket()
+    {
+        return $this->hasMany(Tiket::class);
+    }
+
     public function notifikasi()
     {
         return $this->hasMany(Notifikasi::class);

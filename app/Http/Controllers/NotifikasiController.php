@@ -56,6 +56,12 @@ class NotifikasiController extends Controller
             return redirect()->route('laporan.show', $laporan);
         }
 
+        $tiket = $notifikasi->tiket;
+
+        if ($tiket && $tiket->bisaDilihat($request->user())) {
+            return redirect()->route('tiket.show', $tiket);
+        }
+
         return redirect()->route('notifikasi.index');
     }
 
